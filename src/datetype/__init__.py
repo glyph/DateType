@@ -23,10 +23,10 @@ from typing import (
     overload,
 )
 
-try:
+if sys.version_info >= (3, 8):
     from typing import Protocol, runtime_checkable
-except ImportError:
-    from typing_extensions import Protocol, runtime_checkable  # type: ignore[assignment]
+else:
+    from typing_extensions import Protocol, runtime_checkable
 
 _D = TypeVar("_D", bound="Date")
 _GMaybeTZT = TypeVar("_GMaybeTZT", bound=Optional[_tzinfo], covariant=True)
